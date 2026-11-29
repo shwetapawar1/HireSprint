@@ -109,7 +109,12 @@ const AdminDashboard = () => {
             <p className="text-gray-600 mt-2">
               View and manage all jobs posted on HireSprint.
             </p>
-           
+           <Link
+  to="/manage-jobs"
+  className="inline-block mt-5 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
+>
+  View Jobs
+</Link>
           </div>
 
         </div>

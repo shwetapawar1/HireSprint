@@ -11,6 +11,7 @@ import PostJobs from './pages/PostJobs';
 import MyApplications from './pages/MyApplications';
 import RecruiterApplications from './pages/RecruiterApplications';
 import ManageUsers from './pages/ManageUsers';
+import ManageJobs from './pages/ManageJobs';
 
 //Protected route
 const ProtectedRoute = ({allowedRoles, children}) => {
@@ -115,6 +116,14 @@ element={
  }
 
   />
+  <Route
+  path="/manage-jobs"
+  element={
+    <ProtectedRoute allowedRoles={["admin"]}>
+      <ManageJobs />
+    </ProtectedRoute>
+  }
+/>
 
 
   </Routes>
