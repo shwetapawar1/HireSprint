@@ -12,6 +12,7 @@ import MyApplications from './pages/MyApplications';
 import RecruiterApplications from './pages/RecruiterApplications';
 import ManageUsers from './pages/ManageUsers';
 import ManageJobs from './pages/ManageJobs';
+import Chatbot from './components/Chatbot';
 
 //Protected route
 const ProtectedRoute = ({allowedRoles, children}) => {
@@ -127,6 +128,8 @@ element={
 
 
   </Routes>
+
+<Chatbot />
   
   
   </BrowserRouter>

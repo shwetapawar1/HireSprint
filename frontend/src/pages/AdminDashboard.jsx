@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -7,9 +7,46 @@ import {
   BriefcaseBusiness,
   LogOut,
 } from "lucide-react";
+import API from "../services/api";
 
 const AdminDashboard = () => {
   const user = JSON.parse(localStorage.getItem("user"));
+
+  const [stats, setStats] = useState({
+    totalUsers: 0,
+    totalJobseekers: 0,
+    totalRecruiters: 0,
+    totalJobs: 0,
+  });
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Fetch Admin Statistics
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const token = localStorage.getItem("token");
+
+        const response = await API.get("/users/stats", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        setStats(response.data.stats);
+      } catch (error) {
+        setError(
+          error.response?.data?.message ||
+          "Failed to load dashboard statistics"
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchStats();
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -46,16 +83,36 @@ const AdminDashboard = () => {
           Manage users, jobs and platform activities.
         </p>
 
-        {/* Overview Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        {/* Statistics Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
 
           <div className="bg-white p-6 rounded-xl shadow-sm">
             <Users size={35} className="text-blue-600" />
             <h2 className="text-lg font-semibold mt-4">
               Total Users
             </h2>
-            <p className="text-gray-500 mt-1">
-              View all registered users
+            <p className="text-3xl font-bold mt-2">
+              {loading ? "..." : stats.totalUsers}
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded-xl shadow-sm">
+            <Users size={35} className="text-purple-600" />
+            <h2 className="text-lg font-semibold mt-4">
+              Jobseekers
+            </h2>
+            <p className="text-3xl font-bold mt-2">
+              {loading ? "..." : stats.totalJobseekers}
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded-xl shadow-sm">
+            <Users size={35} className="text-orange-600" />
+            <h2 className="text-lg font-semibold mt-4">
+              Recruiters
+            </h2>
+            <p className="text-3xl font-bold mt-2">
+              {loading ? "..." : stats.totalRecruiters}
             </p>
           </div>
 
@@ -64,57 +121,56 @@ const AdminDashboard = () => {
             <h2 className="text-lg font-semibold mt-4">
               Total Jobs
             </h2>
-            <p className="text-gray-500 mt-1">
-              Manage posted jobs
-            </p>
-          </div>
-
-          <div className="bg-white p-6 rounded-xl shadow-sm">
-            <LayoutDashboard size={35} className="text-purple-600" />
-            <h2 className="text-lg font-semibold mt-4">
-              Admin Panel
-            </h2>
-            <p className="text-gray-500 mt-1">
-              Manage HireSprint platform
+            <p className="text-3xl font-bold mt-2">
+              {loading ? "..." : stats.totalJobs}
             </p>
           </div>
 
         </div>
+
+        {error && (
+          <p className="text-red-600 mt-4">{error}</p>
+        )}
 
         {/* Management Sections */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
 
           <div className="bg-white p-6 rounded-xl shadow-sm">
             <Users size={30} className="text-blue-600" />
+
             <h2 className="text-xl font-bold mt-4">
               Manage Users
             </h2>
+
             <p className="text-gray-600 mt-2">
               View and manage registered jobseekers and recruiters.
             </p>
-             <Link
-  to="/manage-users"
-  className="inline-block mt-5 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
->
-  View Users
-</Link>
 
+            <Link
+              to="/manage-users"
+              className="inline-block mt-5 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
+            >
+              View Users
+            </Link>
           </div>
 
           <div className="bg-white p-6 rounded-xl shadow-sm">
             <BriefcaseBusiness size={30} className="text-green-600" />
+
             <h2 className="text-xl font-bold mt-4">
               Manage Jobs
             </h2>
+
             <p className="text-gray-600 mt-2">
               View and manage all jobs posted on HireSprint.
             </p>
-           <Link
-  to="/manage-jobs"
-  className="inline-block mt-5 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
->
-  View Jobs
-</Link>
+
+            <Link
+              to="/manage-jobs"
+              className="inline-block mt-5 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
+            >
+              View Jobs
+            </Link>
           </div>
 
         </div>
