@@ -108,25 +108,33 @@ const Chatbot = () => {
   };
 
   // Clear chat messages
-  const clearChat = () => {
+  
+const clearChat = async () => {
+  try {
+    await API.delete("/chat-history");
+
     setMessages([
       {
         role: "bot",
         text: "Hi! 👋 Welcome to **HireSprint AI Assistant**.\n\nHow can I help you today?",
       },
     ]);
-  };
+  } catch (error) {
+    console.error("Clear Chat Error:", error);
+    alert("Unable to clear chat history. Please try again.");
+  }
+};
+
 
   return (
     <div className="fixed bottom-5 right-5 z-50">
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="mb-4 flex h-[520px] w-[calc(100vw-40px)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl sm:w-[380px]">
-
+<div className="mb-1 flex h-[460px] w-[calc(100vw-40px)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl sm:w-[380px]">
           {/* Header */}
-          <div className="flex items-center justify-between bg-gradient-to-r from-blue-700 to-indigo-600 p-4 text-white">
-
+     
+<div className="relative z-10 flex h-[75px] min-h-[75px] w-full shrink-0 items-center justify-between bg-gradient-to-r from-blue-700 to-indigo-600 px-4 text-white">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/20">
                 <Bot size={25} />
@@ -164,9 +172,8 @@ const Chatbot = () => {
           </div>
 
           {/* Chat Messages */}
-          <div className="flex-1 space-y-4 overflow-y-auto bg-slate-50 p-4">
-
-            {messages.map((msg, index) => (
+<div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-slate-50 p-4">
+              {messages.map((msg, index) => (
               <div
                 key={index}
                 className={`flex items-start gap-2 ${
